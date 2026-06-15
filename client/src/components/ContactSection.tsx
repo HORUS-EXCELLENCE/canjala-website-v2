@@ -16,13 +16,6 @@ export function ContactSection() {
             link: "mailto:info@mysteriumgroup.com",
             action: t("Enviar email", "Send email")
         },
-        {
-            icon: Phone,
-            title: t("Telefone", "Phone"),
-            value: "+244 957 107 642",
-            link: "tel:+244957107642",
-            action: t("Ligar agora", "Call now")
-        }
     ];
 
     const socialLinks = [

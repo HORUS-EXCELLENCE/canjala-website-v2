@@ -307,7 +307,6 @@ export default function TermsAndConditions() {
                             <h4 className="font-bold mb-4">{t("Contactos", "Contact")}</h4>
                             <ul className="space-y-2 opacity-80">
                                 <li><a href="mailto:info@mysteriumgroup.com" className="hover:opacity-100 transition-opacity">info@mysteriumgroup.com</a></li>
-                                <li><a href="tel:+244957107642" className="hover:opacity-100 transition-opacity">+244 957 107 642</a></li>
                             </ul>
                         </div>
                         <div>
