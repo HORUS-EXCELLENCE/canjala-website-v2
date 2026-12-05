@@ -18,7 +18,7 @@ export default function TermsAndConditions() {
             <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
                 <div className="container mx-auto flex items-center justify-between py-4">
                     <a href="/" className="flex items-center">
-                        <img src="/logo.png" alt="Canjala" className="h-12 w-auto" />
+                        <img src="/logo-canjala.svg" alt="Canjala" className="h-12 w-auto" />
                     </a>
 
                     <div className="hidden md:flex items-center gap-8">
@@ -282,7 +282,7 @@ export default function TermsAndConditions() {
                 <div className="container">
                     <div className="grid md:grid-cols-5 gap-12 mb-12">
                         <div className="md:col-span-1">
-                            <img src="/logo.png" alt="Canjala" className="h-16 w-auto mb-4" />
+                            <img src="/logo-canjala-branco.svg" alt="Canjala" className="h-14 w-auto mb-4" />
                             <p className="opacity-80">{t("A Kitota virou Festival", "The Kitota became Festival")}</p>
                         </div>
                         <div>
@@ -292,6 +292,7 @@ export default function TermsAndConditions() {
                                 <li><a href="/#experiencia" className="hover:opacity-100 transition-opacity">{t("Experiência", "Experience")}</a></li>
                                 <li><a href="/#historia" className="hover:opacity-100 transition-opacity">{t("História", "History")}</a></li>
                                 <li><a href="/#imprensa" className="hover:opacity-100 transition-opacity">{t("Imprensa", "Press")}</a></li>
+                                <li><a href="/perfil" className="hover:opacity-100 transition-opacity">{t("Foto de perfil Canjala", "Canjala profile photo")}</a></li>
                                 <li><a href="/termos-e-condicoes" className="hover:opacity-100 transition-opacity font-semibold">{t("Termos e Condições", "Terms and Conditions")}</a></li>
 
                             </ul>

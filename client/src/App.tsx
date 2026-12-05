@@ -9,6 +9,7 @@ import Convocatoria from "./pages/Convocatoria";
 import Home from "./pages/Home";
 import Admin from "./pages/Admin";
 import TermsAndConditions from "./pages/TermsAndConditions";
+import FotoPerfil from "./pages/FotoPerfil";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -19,6 +20,7 @@ function Router() {
       <Route path={"/404"} component={NotFound} />
       <Route path={"/convocatoria"} component={Convocatoria} />
       <Route path={"/termos-e-condicoes"} component={TermsAndConditions} />
+      <Route path={"/perfil"} component={FotoPerfil} />
       {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>

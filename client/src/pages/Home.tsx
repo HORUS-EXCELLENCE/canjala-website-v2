@@ -45,7 +45,7 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center"
           >
-            <img src="/logo.png" alt="Canjala" className="h-12 w-auto" />
+            <img src="/logo-canjala.svg" alt="Canjala" className="h-12 w-auto" />
           </motion.a>
           <div className="hidden md:flex items-center gap-8">
             <a href="#sobre" className="text-sm font-semibold hover:text-primary transition-colors">{t("Sobre", "About")}</a>
@@ -54,7 +54,7 @@ export default function Home() {
             <a href="#merch" className="text-sm font-semibold hover:text-primary transition-colors">{t("Loja", "Store")}</a>
             <a href="#imprensa" className="text-sm font-semibold hover:text-primary transition-colors">{t("Imprensa", "Press")}</a>
             <a href="#contacto" className="text-sm font-semibold hover:text-primary transition-colors">{t("Contacto", "Contact")}</a>
-            <a href="/perfil/" className="text-sm font-semibold hover:text-primary transition-colors">{t("Foto de perfil", "Profile photo")}</a>
+            <a href="/perfil" className="text-sm font-semibold hover:text-primary transition-colors">{t("Foto de perfil", "Profile photo")}</a>
             <LanguageSwitcher />
             {user?.role === "admin" && (
               <Button size="sm" variant="outline" onClick={() => window.location.href = "/admin"}>
@@ -133,7 +133,7 @@ export default function Home() {
                 {t("Contacto", "Contact")}
               </a>
               <a
-                href="/perfil/"
+                href="/perfil"
                 className="text-sm font-semibold hover:text-primary transition-colors py-2"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -193,7 +193,9 @@ export default function Home() {
             transition={{ delay: 0.3, duration: 0.8 }}
           >
             <div className="mb-0 pb-0">
-              <h1 className="text-5xl md:text-8xl font-black mb-20 mt-30">CANJALA</h1>
+              <h1 className="mb-20 mt-30">
+                <img src="/logo-canjala-branco.svg" alt="Canjala" className="mx-auto h-24 md:h-44 w-auto drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]" />
+              </h1>
             </div>
 
             <p className="text-xl md:text-3xl font-bold text-accent mt-[-35px]">
@@ -581,7 +583,7 @@ export default function Home() {
         <div className="container">
           <div className="grid md:grid-cols-5 gap-12 mb-12">
             <div className="md:col-span-1">
-              <img src="/logo.png" alt="Canjala" className="h-16 w-auto mb-4" />
+              <img src="/logo-canjala-branco.svg" alt="Canjala" className="h-14 w-auto mb-4" />
               <p className="opacity-80">{t("A Kitota virou Festival", "The Kitota became Festival")}</p>
             </div>
             <div>
@@ -591,7 +593,7 @@ export default function Home() {
                 <li><a href="#experiencia" className="hover:opacity-100 transition-opacity">{t("Experiência", "Experience")}</a></li>
                 <li><a href="#historia" className="hover:opacity-100 transition-opacity">{t("História", "History")}</a></li>
                 <li><a href="#imprensa" className="hover:opacity-100 transition-opacity">{t("Imprensa", "Press")}</a></li>
-                <li><a href="/perfil/" className="hover:opacity-100 transition-opacity">{t("Foto de perfil Canjala", "Canjala profile photo")}</a></li>
+                <li><a href="/perfil" className="hover:opacity-100 transition-opacity">{t("Foto de perfil Canjala", "Canjala profile photo")}</a></li>
                 <li><a href="/termos-e-condicoes" className="hover:opacity-100 transition-opacity font-semibold">{t("Termos e Condições", "Terms and Conditions")}</a></li>
               </ul>
             </div>
