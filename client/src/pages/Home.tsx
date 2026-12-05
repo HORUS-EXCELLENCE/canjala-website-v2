@@ -54,6 +54,7 @@ export default function Home() {
             <a href="#merch" className="text-sm font-semibold hover:text-primary transition-colors">{t("Loja", "Store")}</a>
             <a href="#imprensa" className="text-sm font-semibold hover:text-primary transition-colors">{t("Imprensa", "Press")}</a>
             <a href="#contacto" className="text-sm font-semibold hover:text-primary transition-colors">{t("Contacto", "Contact")}</a>
+            <a href="/perfil/" className="text-sm font-semibold hover:text-primary transition-colors">{t("Foto de perfil", "Profile photo")}</a>
             <LanguageSwitcher />
             {user?.role === "admin" && (
               <Button size="sm" variant="outline" onClick={() => window.location.href = "/admin"}>
@@ -130,6 +131,13 @@ export default function Home() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("Contacto", "Contact")}
+              </a>
+              <a
+                href="/perfil/"
+                className="text-sm font-semibold hover:text-primary transition-colors py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {t("Foto de perfil", "Profile photo")}
               </a>
               <div className="border-t border-border pt-4 mt-4">
                 <div className="flex items-center gap-4 mb-4">
@@ -583,6 +591,7 @@ export default function Home() {
                 <li><a href="#experiencia" className="hover:opacity-100 transition-opacity">{t("Experiência", "Experience")}</a></li>
                 <li><a href="#historia" className="hover:opacity-100 transition-opacity">{t("História", "History")}</a></li>
                 <li><a href="#imprensa" className="hover:opacity-100 transition-opacity">{t("Imprensa", "Press")}</a></li>
+                <li><a href="/perfil/" className="hover:opacity-100 transition-opacity">{t("Foto de perfil Canjala", "Canjala profile photo")}</a></li>
                 <li><a href="/termos-e-condicoes" className="hover:opacity-100 transition-opacity font-semibold">{t("Termos e Condições", "Terms and Conditions")}</a></li>
               </ul>
             </div>
