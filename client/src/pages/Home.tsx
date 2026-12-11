@@ -11,26 +11,19 @@ import { BicesseSection } from "@/components/BicesseSection";
 import { PressSection } from "@/components/PressSection";
 import { ContactSection } from "@/components/ContactSection";
 import { RulesSection } from "@/components/RulesSection";
-
-interface Product {
-  id: number;
-  name: string;
-  full_cover: string;
-  price: string;
-  qty_in_stock: number;
-  type: string;
-}
+import { ProductCard } from "@/components/ProductCard";
+import { getStoreUrl, type StoreProduct } from "@/lib/store";
 
 export default function Home() {
   const { user } = useAuth();
   const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<StoreProduct[]>([]);
 
   useEffect(() => {
     fetch('https://backend.canjala.com/api/loja/products')
       .then(res => res.json())
-      .then((data: Product[]) => setProducts(data.filter(product => product.type !== 'download')))
+      .then((data: StoreProduct[]) => setProducts(data.filter(product => product.type !== 'download')))
       .catch(err => console.error('Error fetching products:', err));
   }, []);
 
@@ -456,40 +449,8 @@ export default function Home() {
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {products.slice(0, 4).map((product: Product) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-              >
-                <Card className="overflow-hidden hover:shadow-xl transition-all duration-300 group">
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={product.full_cover}
-                      alt={product.name}
-                      className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-bold text-lg mb-2 line-clamp-2">{product.name}</h3>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-2xl font-black text-primary">{product.price} Kz</span>
-                      {product.qty_in_stock > 0 && (
-                        <span className="text-sm text-green-600 font-semibold">{t("Em stock", "In stock")}</span>
-                      )}
-                    </div>
-                    <Button
-                      className="w-full bg-primary hover:bg-primary/90"
-                      onClick={() => window.open('https://loja.canjala.com', '_blank')}
-                    >
-                      {t("Ver na Loja", "View in Store")}
-                    </Button>
-                  </div>
-                </Card>
-              </motion.div>
+            {products.slice(0, 4).map((product, index) => (
+              <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
 
@@ -498,7 +459,7 @@ export default function Home() {
               size="lg"
               variant="outline"
               className="px-8 py-4 text-lg font-semibold border-primary text-primary hover:bg-primary hover:text-white"
-              onClick={() => window.open('https://loja.canjala.com', '_blank')}
+              onClick={() => window.open(getStoreUrl(), '_blank', 'noopener,noreferrer')}
             >
               {t("Ver Mais Produtos", "See More Products")}
             </Button>

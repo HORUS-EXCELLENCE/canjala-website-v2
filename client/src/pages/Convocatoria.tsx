@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Calendar, MapPin, Music, Users, Instagram, Facebook, Youtube, Ticket, Plus, Minus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Label, TextInput } from 'flowbite-react';
+import { STORE_APP_URL } from '@/lib/store';
 
 interface FAQItem {
   id: number;
@@ -77,7 +78,7 @@ export default function Home() {
             <a href="/#sobre" className="text-sm font-semibold hover:text-primary transition-colors">{t('Sobre', 'About')}</a>
             <a href="/#experiencia" className="text-sm font-semibold hover:text-primary transition-colors">{t('Experiência', 'Experience')}</a>
             <a href="#historia" className="text-sm font-semibold hover:text-primary transition-colors">{t('História', 'History')}</a>
-            <a href="https://loja.canjala.com" className="text-sm font-semibold hover:text-primary transition-colors">{t('Loja', 'Store')}</a>
+            <a href={STORE_APP_URL} className="text-sm font-semibold hover:text-primary transition-colors">{t('Loja', 'Store')}</a>
             <a href="/#contacto" className="text-sm font-semibold hover:text-primary transition-colors">{t('Contacto', 'Contact')}</a>
             <LanguageSwitcher />
             {user?.role === 'admin' && (
